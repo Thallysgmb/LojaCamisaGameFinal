@@ -1,0 +1,40 @@
+@model IEnumerable<LojaCamisasGames.Application.DTOs.CamisaGameDto>
+
+<h1 class="mb-4">Camisas de Games</h1>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <label for="termoBusca" class="form-label">Buscar por jogo</label>
+        <input type="text" id="termoBusca" class="form-control" placeholder="Digite o nome do jogo..." />
+    </div>
+</div>
+
+<div id="lista-camisas">
+    @Html.Partial("_ListaCamisasPartial", Model)
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            let timeoutId = null;
+
+            $("#termoBusca").on("keyup", function () {
+                const termo = $(this).val();
+
+                clearTimeout(timeoutId);
+                timeoutId = setTimeout(function () {
+                    $.ajax({
+                        url: '@Url.Action("Buscar", "CamisasGames")',
+                        data: { termo: termo },
+                        success: function (result) {
+                            $("#lista-camisas").html(result);
+                        },
+                        error: function () {
+                            alert("Erro ao buscar camisas.");
+                        }
+                    });
+                }, 300);
+            });
+        });
+    </script>
+}
